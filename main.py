@@ -22,6 +22,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
+    # Read-back verification: the file on disk must be exactly the entry
+    # we intended, one line, 1-200 characters. Fail loudly otherwise.
+    with open("/output/entry.txt", "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == ENTRY + "\n", "entry.txt does not match ENTRY"
 
 
 if __name__ == "__main__":
